@@ -15,8 +15,8 @@ import SectionTitle from "../components/SectionTitle.astro";
 		eyebrow="Let's Talk"
 		title="Schedule a Strategy Meeting"
 		description="Tell us about your solicitation timeline, teaming needs, and technical requirements. We'll follow up to discuss how we can support your capture strategy."
-		primaryButtonText="Schedule on Calendly"
-		primaryButtonHref="https://calendly.com/zahidmuneedjue/30-minute-meeting"
+		primaryButtonText="Fill Out Inquiry Form"
+		primaryButtonHref="#contact-form"
 		secondaryButtonText="Email Us Directly"
 		secondaryButtonHref="mailto:info@impactgovconsolutions.com"
 		compact={true}
@@ -45,7 +45,7 @@ import SectionTitle from "../components/SectionTitle.astro";
 				</div>
 			</div>
 
-			<div class="flex-1 w-full animate-on-scroll-right">
+			<div id="contact-form" class="flex-1 w-full animate-on-scroll-right scroll-mt-28">
 				<div
 					x-show="!submitted"
 					class="flex flex-col gap-4 bg-cardGrey border border-borderGrey rounded-xl p-7 md:p-8"
