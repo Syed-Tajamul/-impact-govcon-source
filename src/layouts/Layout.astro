@@ -7,6 +7,8 @@
 import Footer from "../components/Footer.astro";
 import Topbar from "../components/Topbar.astro";
 import { ViewTransitions } from "astro:transitions";
+import Analytics from "@vercel/analytics/astro";
+import SpeedInsights from "@vercel/speed-insights/astro";
 
 interface Props {
 	title: string;
@@ -45,6 +47,8 @@ const {
 			rel="stylesheet"
 		/>
 		<ViewTransitions />
+		<Analytics />
+		<SpeedInsights />
 		<script>
 			import "../scripts/script.ts";
 		</script>
