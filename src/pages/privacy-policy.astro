@@ -10,37 +10,158 @@ import SectionTitle from "../components/SectionTitle.astro";
 ---
 
 <Layout title="Privacy Policy | Impact GovCon Solutions LLC">
-	<Section backgroundColor="white" paddingY="py-16 lg:py-20">
-		<div class="flex flex-col gap-8 w-full max-w-3xl mx-auto">
-			<SectionTitle text="Privacy " focusText="Policy" align="left" />
-			<div class="flex flex-col gap-6 text-15 text-bodyGrey font-body leading-relaxed">
-				<p>
-					Impact GovCon Solutions LLC ("we," "us," or "our") respects your privacy. This Privacy Policy explains how we collect, use, and safeguard information when you visit our website or engage our services.
+	<Section backgroundColor="white" paddingY="py-16 lg:py-24">
+		<div class="flex flex-col gap-10 w-full max-w-4xl mx-auto">
+			<div class="flex flex-col gap-3 border-b border-borderGrey pb-8">
+				<SectionTitle
+					eyebrow="Legal &amp; Compliance"
+					text="Privacy "
+					focusText="Policy"
+					align="left"
+				/>
+				<p class="text-13 md:text-14 font-medium text-bodyGrey/80 font-main">
+					Effective Date: November 2026 &nbsp;|&nbsp; Impact GovCon Solutions LLC
 				</p>
-				<div>
-					<h3 class="text-18 font-bold font-title text-navy mb-2">Information We Collect</h3>
+			</div>
+
+			<div class="flex flex-col gap-8 text-15 text-bodyGrey font-body leading-relaxed">
+				<p>
+					Impact GovCon Solutions LLC (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;) is committed to protecting your privacy and safeguarding the confidentiality of the business, technical, and contact information you share with us. This Privacy Policy explains how we collect, use, disclose, and protect information when you visit <a href="https://impactgovconsolutions.com" class="text-navy font-medium underline hover:text-red transition-colors">impactgovconsolutions.com</a>, submit an inquiry, or engage our government contracting advisory and readiness services.
+				</p>
+
+				<div class="flex flex-col gap-3">
+					<h2 class="text-18 md:text-20 font-bold font-title text-navy">
+						1. Information We Collect
+					</h2>
 					<p>
-						We may collect contact details you provide directly, such as your name, email address, phone number, and company information, when you submit an inquiry or request a strategy meeting.
+						We collect information in two primary ways: directly from you when you communicate with us, and automatically through privacy-focused website telemetry.
+					</p>
+					<ul class="list-disc pl-6 flex flex-col gap-2">
+						<li>
+							<strong class="text-navy">Contact &amp; Inquiry Details:</strong> When you fill out our contact or strategy consultation form, or email us directly, we collect your full name, business email address, phone number, company name, and any project or solicitation details you choose to provide.
+						</li>
+						<li>
+							<strong class="text-navy">Business &amp; Contracting Information:</strong> During consultations or service onboarding (such as our Fed Ready Program, capability statement development, capture management, or proposal support), you may share business identifiers, NAICS/PSC codes, SAM.gov registration status, past performance summaries, and solicitation requirements.
+						</li>
+						<li>
+							<strong class="text-navy">Usage &amp; Performance Telemetry:</strong> We use privacy-friendly analytics (Vercel Web Analytics and Speed Insights) to measure aggregate page views, general geographic region, browser/device type, and site performance metrics so we can keep our website fast and reliable.
+						</li>
+					</ul>
+				</div>
+
+				<div class="flex flex-col gap-3">
+					<h2 class="text-18 md:text-20 font-bold font-title text-navy">
+						2. How We Use Your Information
+					</h2>
+					<p>
+						We use the information we collect strictly for legitimate business and client-service purposes, including:
+					</p>
+					<ul class="list-disc pl-6 flex flex-col gap-2">
+						<li>Responding to your inquiries and scheduling strategy or readiness consultations.</li>
+						<li>Evaluating your federal, state, local, or education contracting needs and delivering requested services.</li>
+						<li>Communicating project updates, deliverables, and relevant service information.</li>
+						<li>Maintaining website security, preventing spam or unauthorized access, and improving site performance.</li>
+						<li>Complying with applicable laws, regulations, and contractual obligations.</li>
+					</ul>
+				</div>
+
+				<div class="flex flex-col gap-3 rounded-2xl bg-cardGrey/60 border border-borderGrey p-6 md:p-7">
+					<h2 class="text-18 md:text-20 font-bold font-title text-navy">
+						3. Confidentiality of Solicitation &amp; Proprietary Data
+					</h2>
+					<p>
+						We understand the sensitive nature of government contracting pursuits. All solicitation details, capture strategies, teaming discussions, capability statements, pricing assumptions, and proprietary business materials shared with Impact GovCon Solutions LLC are treated as strictly confidential. We access and use such materials solely to evaluate and support your contracting goals and never share competitive pursuit information with outside parties without your authorization.
 					</p>
 				</div>
-				<div>
-					<h3 class="text-18 font-bold font-title text-navy mb-2">How We Use Information</h3>
+
+				<div class="flex flex-col gap-3">
+					<h2 class="text-18 md:text-20 font-bold font-title text-navy">
+						4. Cookies &amp; Analytics
+					</h2>
 					<p>
-						Information submitted through our site is used solely to respond to inquiries, schedule consultations, and provide the services requested. We do not sell or rent your information to third parties.
+						Our website is designed to minimize tracking. We do not use intrusive third-party advertising cookies or cross-site behavioral profiling. Aggregate traffic and Core Web Vitals performance data are collected through Vercel Web Analytics and Speed Insights to help us monitor uptime and user experience. You may configure your browser at any time to block or clear cookies or site storage; however, some interactive features may rely on standard browser functionality.
 					</p>
 				</div>
-				<div>
-					<h3 class="text-18 font-bold font-title text-navy mb-2">Confidentiality</h3>
+
+				<div class="flex flex-col gap-3">
+					<h2 class="text-18 md:text-20 font-bold font-title text-navy">
+						5. How We Share Information
+					</h2>
 					<p>
-						Solicitation and technical inquiries submitted to our team are treated as confidential and are used only for the purpose of evaluating and supporting your capture and proposal needs.
+						<strong class="text-navy">We do not sell, rent, or trade your personal or business information to third parties.</strong> We may share information only in the following limited circumstances:
+					</p>
+					<ul class="list-disc pl-6 flex flex-col gap-2">
+						<li>
+							<strong class="text-navy">Trusted Service Providers:</strong> With vetted hosting, email, and infrastructure providers who process data on our behalf strictly to operate our website and deliver communications, subject to appropriate confidentiality and security obligations.
+						</li>
+						<li>
+							<strong class="text-navy">Authorized Teaming or Partners:</strong> When you explicitly request or authorize us to facilitate teaming, subcontracting, or partner introductions.
+						</li>
+						<li>
+							<strong class="text-navy">Legal Compliance:</strong> When required to comply with a valid legal obligation, court order, subpoena, or government inquiry, or to protect our rights, safety, and property.
+						</li>
+					</ul>
+				</div>
+
+				<div class="flex flex-col gap-3">
+					<h2 class="text-18 md:text-20 font-bold font-title text-navy">
+						6. Data Security &amp; Retention
+					</h2>
+					<p>
+						We implement reasonable administrative, technical, and organizational safeguards—including HTTPS/TLS encryption in transit and restricted internal access controls—to protect your information against unauthorized access, loss, misuse, or disclosure. While no method of electronic transmission or storage is 100% immune from risk, we regularly review our practices to maintain a high standard of protection. We retain personal information only for as long as necessary to fulfill the purposes outlined in this Policy, maintain active client relationships, or satisfy legal and accounting requirements.
 					</p>
 				</div>
-				<div>
-					<h3 class="text-18 font-bold font-title text-navy mb-2">Contact Us</h3>
+
+				<div class="flex flex-col gap-3">
+					<h2 class="text-18 md:text-20 font-bold font-title text-navy">
+						7. Your Privacy Rights &amp; Choices
+					</h2>
 					<p>
-						If you have questions about this Privacy Policy, please contact us at
-						<a href="mailto:info@impactgovconsolutions.com" class="text-red underline">info@impactgovconsolutions.com</a>.
+						Depending on your jurisdiction, you may have the right to request access to the personal information we hold about you, ask us to correct inaccurate details, request deletion of your data (subject to legal retention obligations), or opt out of future communications. To exercise any of these rights, please contact us at <a href="mailto:info@impactgovconsolutions.com" class="text-red font-medium underline hover:text-redDark transition-colors">info@impactgovconsolutions.com</a>, and we will respond promptly.
 					</p>
+				</div>
+
+				<div class="flex flex-col gap-3">
+					<h2 class="text-18 md:text-20 font-bold font-title text-navy">
+						8. Third-Party Links &amp; External Portals
+					</h2>
+					<p>
+						Our website may contain links to external sites or platforms (such as LinkedIn or public government procurement resources). We are not responsible for the privacy practices, security, or content of third-party websites, and we encourage you to review their respective privacy policies before providing any personal information.
+					</p>
+				</div>
+
+				<div class="flex flex-col gap-3">
+					<h2 class="text-18 md:text-20 font-bold font-title text-navy">
+						9. Business Audience &amp; Children&rsquo;s Privacy
+					</h2>
+					<p>
+						Our website and services are intended for business professionals and organizations pursuing government contracts. We do not knowingly collect personal information from individuals under the age of 18. If you believe a minor has provided personal information to us, please contact us so we can promptly remove it.
+					</p>
+				</div>
+
+				<div class="flex flex-col gap-3">
+					<h2 class="text-18 md:text-20 font-bold font-title text-navy">
+						10. Updates to This Privacy Policy
+					</h2>
+					<p>
+						We may update this Privacy Policy periodically to reflect changes in our services, technologies, or applicable legal requirements. Any updates will be posted on this page with a revised effective date.
+					</p>
+				</div>
+
+				<div class="flex flex-col gap-3 border-t border-borderGrey pt-6">
+					<h2 class="text-18 md:text-20 font-bold font-title text-navy">
+						11. Contact Us
+					</h2>
+					<p>
+						If you have any questions, concerns, or requests regarding this Privacy Policy or our data practices, please contact us:
+					</p>
+					<div class="flex flex-col gap-1 text-14 text-navy font-medium">
+						<span class="font-bold">Impact GovCon Solutions LLC</span>
+						<span class="text-bodyGrey font-normal">6545 Market Ave N, Suite 100, Canton, OH 44721, USA</span>
+						<span>
+							Email: <a href="mailto:info@impactgovconsolutions.com" class="text-red underline hover:text-redDark transition-colors">info@impactgovconsolutions.com</a>
+						</span>
+					</div>
 				</div>
 			</div>
 		</div>
