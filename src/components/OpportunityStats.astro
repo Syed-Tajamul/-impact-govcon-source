@@ -1,0 +1,212 @@
+---
+/**
+ * Impact GovCon Solutions LLC
+ * @link https://impactgovconsolutions.com
+ */
+
+interface StatItem {
+	prefix?: string;
+	target: number;
+	decimals?: number;
+	suffix?: string;
+	unit: string;
+	description: string;
+	icon: string;
+}
+
+const stats: StatItem[] = [
+	{
+		prefix: "$",
+		target: 775,
+		decimals: 0,
+		suffix: "+",
+		unit: "Billion",
+		description: "Total federal contracts awarded in FY2026 and still growing",
+		icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z" /></svg>`,
+	},
+	{
+		prefix: "$",
+		target: 1.4,
+		decimals: 1,
+		suffix: "+",
+		unit: "Million",
+		description: "Committed every single minute across federal agencies",
+		icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>`,
+	},
+	{
+		prefix: "$",
+		target: 179,
+		decimals: 0,
+		suffix: "",
+		unit: "Billion",
+		description: "Awarded directly to small businesses in FY2025",
+		icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="w-6 h-6"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941" /></svg>`,
+	},
+];
+---
+
+<section
+	id="opportunity-stats"
+	class="w-full bg-navyDark relative overflow-hidden py-20 md:py-28 flex items-center justify-center border-y border-white/10"
+>
+	{/* Subtle background pattern & ambient glows */}
+	<div
+		class="absolute inset-0 opacity-[0.06] pointer-events-none"
+		style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 28px 28px;"
+	/>
+	<div class="absolute -top-32 left-1/4 w-[420px] h-[420px] bg-red/15 rounded-full blur-[120px] pointer-events-none" />
+	<div class="absolute -bottom-32 right-1/4 w-[420px] h-[420px] bg-navyLight/80 rounded-full blur-[120px] pointer-events-none" />
+
+	<div class="max-w-[1280px] w-full px-5 md:px-12 lg:px-16 relative z-10 flex flex-col items-center gap-12 md:gap-14">
+		<div class="flex flex-col items-center text-center gap-3.5 max-w-3xl animate-on-scroll">
+			<span class="text-12 md:text-13 font-semibold tracking-[0.18em] uppercase text-red font-main">
+				Federal Market Scale
+			</span>
+			<h2 class="text-28 sm:text-32 md:text-[38px] lg:text-[42px] font-bold font-title text-white leading-tight">
+				See the Scale of <span class="text-red">Federal Opportunity</span>
+			</h2>
+			<p class="text-15 md:text-16 text-white/75 font-body leading-relaxed max-w-2xl">
+				Billions in government contracts are awarded every year &mdash; positioning your business properly puts you in front of active federal spend.
+			</p>
+		</div>
+
+		<div class="w-full grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 animate-on-scroll">
+			{
+				stats.map((stat) => (
+					<div class="group relative rounded-2xl bg-white/[0.04] backdrop-blur-md border border-white/10 p-8 md:p-9 flex flex-col items-center text-center transition-all duration-300 ease-out hover:-translate-y-2 hover:bg-white/[0.08] hover:border-red/50 hover:shadow-[0_24px_48px_-16px_rgba(214,40,40,0.28)] overflow-hidden">
+						{/* Top animated accent bar */}
+						<div class="absolute top-0 left-1/2 -translate-x-1/2 h-1 w-14 group-hover:w-full bg-gradient-to-r from-red/80 via-red to-red/80 transition-all duration-500 rounded-b-full" />
+
+						{/* Icon badge */}
+						<div
+							class="w-12 h-12 rounded-xl bg-red/15 text-red flex items-center justify-center mb-6 group-hover:bg-red group-hover:text-white group-hover:scale-110 transition-all duration-300 shadow-sm"
+							set:html={stat.icon}
+						/>
+
+						{/* Animated stat number */}
+						<div class="flex items-baseline justify-center font-title font-bold text-white text-[42px] sm:text-[48px] lg:text-[54px] leading-none tracking-tight tabular-nums transition-transform duration-300 group-hover:scale-105">
+							{stat.prefix && (
+								<span class="text-white/90 mr-0.5">{stat.prefix}</span>
+							)}
+							<span
+								class="stat-counter"
+								data-target={stat.target}
+								data-decimals={stat.decimals ?? 0}
+							>
+								{stat.decimals ? stat.target.toFixed(stat.decimals) : stat.target}
+							</span>
+							{stat.suffix && (
+								<span class="text-red ml-0.5">{stat.suffix}</span>
+							)}
+						</div>
+
+						{/* Unit label */}
+						<span class="mt-3 px-3 py-1 rounded-full bg-red/10 border border-red/25 text-12 md:text-13 font-bold font-main tracking-[0.2em] uppercase text-red group-hover:bg-red/20 transition-colors duration-300">
+							{stat.unit}
+						</span>
+
+						{/* Description */}
+						<p class="mt-4 text-14 md:text-15 text-white/80 group-hover:text-white/95 font-body leading-relaxed max-w-[260px] transition-colors duration-300">
+							{stat.description}
+						</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<script>
+	function initStatCounters() {
+		const section = document.getElementById("opportunity-stats");
+		if (!section) return;
+
+		const counters = Array.from(
+			section.querySelectorAll<HTMLElement>(".stat-counter")
+		);
+		if (!counters.length) return;
+
+		const prefersReducedMotion = window.matchMedia(
+			"(prefers-reduced-motion: reduce)"
+		).matches;
+
+		if (prefersReducedMotion) {
+			counters.forEach((el) => {
+				const target = parseFloat(el.dataset.target || "0");
+				const decimals = parseInt(el.dataset.decimals || "0", 10);
+				el.textContent =
+					decimals > 0
+						? target.toFixed(decimals)
+						: Math.round(target).toString();
+			});
+			return;
+		}
+
+		// Reset to 0 before animating into view
+		counters.forEach((el) => {
+			const decimals = parseInt(el.dataset.decimals || "0", 10);
+			el.textContent = decimals > 0 ? (0).toFixed(decimals) : "0";
+		});
+
+		let hasAnimated = false;
+
+		const animateAll = () => {
+			if (hasAnimated) return;
+			hasAnimated = true;
+
+			const duration = 3200;
+			const startTime = performance.now();
+
+			const step = (now: number) => {
+				const elapsed = now - startTime;
+				const progress = Math.min(elapsed / duration, 1);
+				// Gentle easeOutQuad so the climb is smooth and clearly visible
+				const eased = 1 - Math.pow(1 - progress, 2);
+
+				counters.forEach((el) => {
+					const target = parseFloat(el.dataset.target || "0");
+					const decimals = parseInt(el.dataset.decimals || "0", 10);
+					const current = target * eased;
+					el.textContent =
+						decimals > 0
+							? current.toFixed(decimals)
+							: Math.round(current).toString();
+				});
+
+				if (progress < 1) {
+					requestAnimationFrame(step);
+				} else {
+					counters.forEach((el) => {
+						const target = parseFloat(el.dataset.target || "0");
+						const decimals = parseInt(el.dataset.decimals || "0", 10);
+						el.textContent =
+							decimals > 0
+								? target.toFixed(decimals)
+								: Math.round(target).toString();
+					});
+				}
+			};
+
+			requestAnimationFrame(step);
+		};
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						animateAll();
+						observer.disconnect();
+					}
+				});
+			},
+			{ threshold: 0.4 }
+		);
+
+		observer.observe(section);
+	}
+
+	document.addEventListener("astro:page-load", initStatCounters);
+	if (document.readyState !== "loading") {
+		initStatCounters();
+	}
+</script>

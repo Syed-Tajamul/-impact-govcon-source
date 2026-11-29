@@ -9,6 +9,8 @@ import Hero from "../components/Hero.astro";
 import Section from "../components/Section.astro";
 import SectionTitle from "../components/SectionTitle.astro";
 import ServiceCard from "../components/ServiceCard.astro";
+import DepartmentsMarquee from "../components/DepartmentsMarquee.astro";
+import OpportunityStats from "../components/OpportunityStats.astro";
 import PlatformsMarquee from "../components/PlatformsMarquee.astro";
 import CtaBanner from "../components/CtaBanner.astro";
 import Button from "../components/Button.astro";
@@ -16,7 +18,7 @@ import { services } from "../data/services";
 ---
 
 <Layout
-	title="Impact GovCon Solutions LLC | Federal Capture Strategy & Technical Execution"
+	title="Impact GovCon Solutions LLC | Pursue the Right Opportunities. Propose with Confidence."
 	transparentTopbar={true}
 >
 	<Hero
@@ -28,6 +30,10 @@ import { services } from "../data/services";
 		image="/hero/hero.png"
 		imageAlt="Federal government contracting partnership"
 	/>
+
+	<DepartmentsMarquee />
+
+	<OpportunityStats />
 
 	<Section backgroundColor="white">
 		<div class="flex flex-col gap-10 w-full">
@@ -73,7 +79,7 @@ import { services } from "../data/services";
 		heading="Ready to grow your"
 		highlight="federal market"
 		headingSuffix="presence?"
-		description="Schedule a strategy meeting with our team to discuss your capture goals and technical execution needs."
+		description="Schedule a strategy meeting with our team to discuss your capture goals, readiness, and proposal needs."
 		buttonText="Let's Schedule a Strategy Meeting"
 		buttonHref="/contact#contact-form"
 	/>
