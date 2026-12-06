@@ -3,6 +3,8 @@ export const AppRoutes = {
 	About: "/about",
 	Services: "/services",
 	Industries: "/industries",
+	CaseStudies: "/case-studies",
+	Certifications: "/certifications",
 	ContactUs: "/contact",
 	PrivacyPolicy: "/privacy-policy",
 };

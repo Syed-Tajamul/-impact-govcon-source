@@ -1,0 +1,118 @@
+---
+/**
+ * Impact GovCon Solutions LLC
+ * @link https://impactgovconsolutions.com
+ */
+
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Section from "../components/Section.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+import { caseStudies } from "../data/caseStudies";
+---
+
+<Layout title="Case Studies | Impact GovCon Solutions LLC">
+	<Hero
+		eyebrow="Our Expertise in Action"
+		title="GovCon Strategy in Action"
+		description="Discover how our strategic consulting, proposal development, readiness, and business development solutions help businesses navigate the government contracting marketplace."
+		primaryButtonText="Schedule a Consultation"
+		primaryButtonHref="/contact#contact-form"
+		secondaryButtonText="Explore Our Services"
+		secondaryButtonHref="/services"
+		compact={true}
+	/>
+
+	<Section backgroundColor="white">
+		<div class="flex flex-col gap-12 w-full">
+			<div class="flex flex-col gap-3 items-center text-center max-w-2xl mx-auto">
+				<SectionTitle
+					eyebrow="Our Approach in Practice"
+					text="How We Help Contractors "
+					focusText="Compete"
+					align="center"
+				/>
+				<p class="text-15 md:text-16 text-bodyGrey font-body leading-relaxed">
+					Explore concise overviews below, or open any full PDF brief for the complete solution breakdown.
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 w-full max-w-5xl mx-auto">
+				{
+					caseStudies.map((study) => (
+						<article class="group rounded-2xl bg-white border border-borderGrey hover:border-navy/25 p-7 md:p-8 shadow-card hover:shadow-cardHover transition-all duration-300 ease-out hover:-translate-y-1 flex flex-col justify-between gap-6 animate-on-scroll">
+							<div class="flex flex-col gap-4">
+								<div class="flex items-center justify-between gap-3">
+									<span class="text-12 font-semibold uppercase tracking-wider text-red font-main">
+										{study.industry}
+									</span>
+									<span class="text-12 font-medium text-bodyGrey/80 font-main">
+										{study.market}
+									</span>
+								</div>
+
+								<div>
+									<h2 class="text-20 md:text-22 font-bold font-title text-navy group-hover:text-red transition-colors duration-300 leading-snug">
+										{study.title}
+									</h2>
+									<p class="text-13 font-medium text-navy/65 font-main mt-1">
+										{study.service}
+									</p>
+								</div>
+
+								<p class="text-14 md:text-15 text-bodyGrey font-body leading-relaxed">
+									{study.challenge}
+								</p>
+
+								<div class="pt-3 border-t border-borderGrey/60 flex flex-wrap gap-x-4 gap-y-1.5">
+									{study.impact.slice(0, 2).map((point) => (
+										<span class="inline-flex items-center gap-1.5 text-13 font-medium text-navy font-body">
+											<span class="w-1.5 h-1.5 rounded-full bg-red shrink-0" />
+											{point.replace(/\.$/, "")}
+										</span>
+									))}
+								</div>
+							</div>
+
+							<div class="pt-4 border-t border-borderGrey/70 flex items-center justify-between gap-4">
+								<a
+									href={study.pdfUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="inline-flex items-center gap-2 text-13 font-semibold font-main text-navy hover:text-red transition-colors duration-300"
+								>
+									<span>Read Full PDF</span>
+									<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1">
+										<path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+									</svg>
+								</a>
+								<a
+									href="/contact#contact-form"
+									class="text-13 font-semibold font-main text-red hover:text-redDark transition-colors duration-300"
+								>
+									Book a Meeting &rarr;
+								</a>
+							</div>
+						</article>
+					))
+				}
+			</div>
+
+			<div class="max-w-3xl mx-auto text-center pt-2">
+				<p class="text-12 text-bodyGrey/80 font-body italic leading-relaxed">
+					Disclaimer: These illustrative case studies demonstrate our service capabilities and potential business benefits. They do not represent verified client engagements, actual contract awards, or guaranteed results.
+				</p>
+			</div>
+		</div>
+	</Section>
+
+	<CtaBanner
+		id="case-studies-cta"
+		heading="Ready to discuss your"
+		highlight="next pursuit?"
+		description="Schedule a consultation with our team to review your readiness, capture strategy, and proposal needs."
+		buttonText="Let's Schedule a Strategy Meeting"
+		buttonHref="/contact#contact-form"
+	/>
+</Layout>

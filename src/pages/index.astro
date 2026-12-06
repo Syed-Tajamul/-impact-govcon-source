@@ -12,6 +12,10 @@ import ServiceCard from "../components/ServiceCard.astro";
 import DepartmentsMarquee from "../components/DepartmentsMarquee.astro";
 import OpportunityStats from "../components/OpportunityStats.astro";
 import PlatformsMarquee from "../components/PlatformsMarquee.astro";
+import CaseStudiesPreview from "../components/CaseStudiesPreview.astro";
+import CredentialsSection from "../components/CredentialsSection.astro";
+import TestimonialSection from "../components/TestimonialSection.astro";
+import CommitmentSection from "../components/CommitmentSection.astro";
 import CtaBanner from "../components/CtaBanner.astro";
 import Button from "../components/Button.astro";
 import { services } from "../data/services";
@@ -73,6 +77,14 @@ import { services } from "../data/services";
 	</Section>
 
 	<PlatformsMarquee />
+
+	<CaseStudiesPreview />
+
+	<CredentialsSection limit={2} darkMode={true} showViewAll={true} />
+
+	<TestimonialSection />
+
+	<CommitmentSection />
 
 	<CtaBanner
 		id="home-cta-network"

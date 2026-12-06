@@ -1,0 +1,57 @@
+---
+/**
+ * Impact GovCon Solutions LLC
+ * @link https://impactgovconsolutions.com
+ */
+
+import Section from "./Section.astro";
+---
+
+<Section backgroundColor="white" id="client-review">
+	<div class="flex flex-col gap-10 w-full max-w-5xl mx-auto animate-on-scroll">
+		<div class="flex flex-col items-start gap-4 max-w-3xl">
+			<span class="inline-flex items-center px-4 py-1.5 rounded-full border border-borderGrey bg-white text-12 md:text-13 font-medium text-navy font-main shadow-sm">
+				Powered by Trust and Results
+			</span>
+			<h2 class="text-28 sm:text-32 md:text-[38px] font-bold font-title text-navy leading-tight">
+				What Our Clients Say <span class="text-red">Matters</span>
+			</h2>
+			<p class="text-15 md:text-16 text-bodyGrey font-body leading-relaxed">
+				Every engagement reflects the trust our clients place in us. From federal readiness to capture strategy and proposal execution, their feedback speaks to the reliability and expertise we bring to government contracting.
+			</p>
+		</div>
+
+		{/* Navy rectangle testimonial card with red quote badge matching client reference */}
+		<div class="relative pt-5 pl-0 sm:pl-4">
+			<div class="group relative rounded-2xl bg-navy px-7 sm:px-10 md:px-12 pt-12 pb-9 md:py-11 shadow-cardHover border border-navyLight/60 transition-all duration-300 hover:-translate-y-1">
+				{/* Red quote badge */}
+				<div class="absolute -top-5 left-6 sm:left-8 w-16 h-14 sm:w-20 sm:h-16 rounded-2xl bg-red shadow-lg flex items-center justify-center border-4 border-white transition-transform duration-300 group-hover:scale-105">
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 24 24"
+						fill="currentColor"
+						class="w-7 h-7 sm:w-8 sm:h-8 text-white"
+					>
+						<path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+					</svg>
+				</div>
+
+				<div class="flex flex-col gap-6 sm:pl-20 md:pl-24">
+					<blockquote class="text-16 sm:text-18 md:text-[19px] text-white/95 font-body italic leading-relaxed">
+						&ldquo;Impact GovCon Solutions provided valuable support for our government contracting work. Their team showed dedication, responsiveness, and a genuine commitment to understanding our needs and helping us move forward with confidence.&rdquo;
+					</blockquote>
+
+					<div class="flex flex-col gap-0.5 pt-2 border-t border-white/10">
+						<span class="text-16 font-bold font-title text-white">
+							Mudasir Syed
+						</span>
+						<span class="text-13 font-medium font-main text-white/70">
+							AI Engineer
+						</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</Section>
+

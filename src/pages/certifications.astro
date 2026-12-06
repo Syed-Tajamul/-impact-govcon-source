@@ -1,0 +1,39 @@
+---
+/**
+ * Impact GovCon Solutions LLC
+ * @link https://impactgovconsolutions.com
+ */
+
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import CredentialsSection from "../components/CredentialsSection.astro";
+import CommitmentSection from "../components/CommitmentSection.astro";
+import CtaBanner from "../components/CtaBanner.astro";
+---
+
+<Layout title="Certifications &amp; Standards | Impact GovCon Solutions LLC">
+	<Hero
+		eyebrow="Credentials &amp; Readiness"
+		title="Professional Credentials &amp; Security Standards"
+		description="Verified training and internal standards supporting client confidentiality, CUI awareness, and FAR-aligned proposal practices."
+		primaryButtonText="Schedule a Consultation"
+		primaryButtonHref="/contact#contact-form"
+		secondaryButtonText="Explore Our Services"
+		secondaryButtonHref="/services"
+		compact={true}
+	/>
+
+	<CredentialsSection />
+
+	<CommitmentSection />
+
+	<CtaBanner
+		id="certifications-cta"
+		heading="Ready to work with a"
+		highlight="trusted partner?"
+		description="Schedule a consultation with our team to discuss your federal readiness, capture, and proposal needs."
+		buttonText="Let's Schedule a Strategy Meeting"
+		buttonHref="/contact#contact-form"
+	/>
+</Layout>
+
