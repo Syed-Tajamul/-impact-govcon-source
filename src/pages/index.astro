@@ -9,6 +9,7 @@ import Hero from "../components/Hero.astro";
 import Section from "../components/Section.astro";
 import SectionTitle from "../components/SectionTitle.astro";
 import ServiceCard from "../components/ServiceCard.astro";
+import TeamOverview from "../components/TeamOverview.astro";
 import DepartmentsMarquee from "../components/DepartmentsMarquee.astro";
 import OpportunityStats from "../components/OpportunityStats.astro";
 import PlatformsMarquee from "../components/PlatformsMarquee.astro";
@@ -38,6 +39,10 @@ import { services } from "../data/services";
 	<DepartmentsMarquee />
 
 	<OpportunityStats />
+
+	<TeamOverview />
+
+	<PlatformsMarquee />
 
 	<Section backgroundColor="white">
 		<div class="flex flex-col gap-10 w-full">
@@ -76,11 +81,9 @@ import { services } from "../data/services";
 		</div>
 	</Section>
 
-	<PlatformsMarquee />
+	<CredentialsSection limit={2} darkMode={true} showViewAll={true} />
 
 	<CaseStudiesPreview />
-
-	<CredentialsSection limit={2} darkMode={true} showViewAll={true} />
 
 	<TestimonialSection />
 

@@ -24,7 +24,7 @@ const { name, role, bio, img, reverse = false, linkedin, email } = Astro.props;
 		<img
 			src={img}
 			alt={name}
-			class="w-full max-w-[280px] mx-auto rounded-2xl object-cover shadow-cardHover"
+			class="w-full max-w-[280px] aspect-square mx-auto rounded-2xl object-cover object-top shadow-cardHover"
 		/>
 	</div>
 	<div class="flex flex-col gap-3 animate-on-scroll-right">
