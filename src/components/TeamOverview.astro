@@ -43,9 +43,7 @@ import { teamMembers } from "../data/team";
 								</div>
 							</div>
 
-							<p class="text-14 md:text-15 text-bodyGrey font-body leading-relaxed whitespace-pre-line">
-								{member.shortBio || member.bio}
-							</p>
+							<p class="text-14 md:text-15 text-bodyGrey font-body leading-relaxed whitespace-pre-line" set:html={member.shortBio || member.bio} />
 						</div>
 					</article>
 				))

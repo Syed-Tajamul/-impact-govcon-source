@@ -34,8 +34,6 @@ const { name, role, bio, img, reverse = false, linkedin, email } = Astro.props;
 				{name}
 			</h3>
 		</div>
-		<p class="text-15 md:text-16 text-bodyGrey font-body leading-relaxed max-w-xl whitespace-pre-line">
-			{bio}
-		</p>
+		<p class="text-15 md:text-16 text-bodyGrey font-body leading-relaxed max-w-xl whitespace-pre-line" set:html={bio} />
 	</div>
 </div>
