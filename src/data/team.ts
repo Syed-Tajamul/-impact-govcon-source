@@ -32,11 +32,12 @@ export const teamMembers: TeamMemberType[] = [
 	},
 	{
 		name: "Robert Polster, D.Sc., APMP CF",
-		role: "Independent Consulting Partner",
+		role: "Independent Consultant",
 		bio: "Robert Polster is a government contracting growth strategist with <strong class=\"font-bold text-navy\">30+ years</strong> of experience in business development, capture management, and proposal strategy. His track record includes more than $600 million in contract awards and a 63% proposal win rate.\n\nHe specializes in using artificial intelligence and publicly available government information to identify funded government programs before RFPs are released, uncover significant government problems, and position contractors to shape requirements and win contracts before their competitors become aware of the opportunities.\n\nHis proprietary Find–Shape–Win methodology helps government contractors build stronger pipelines, reduce wasted bid and proposal expenditures, improve win rates, and accelerate revenue growth.\n\nRobert holds a Doctor of Science in Operations Research from George Washington University and a master's degree from the University of California, Berkeley.",
 		shortBio:
 			"Robert Polster is a government contracting growth strategist with <strong class=\"font-bold text-navy\">30+ years</strong> of experience in business development, capture management, and proposal strategy. His track record includes more than $600 million in contract awards and a 63% proposal win rate.",
 		highlights: ["$600M+ Contract Awards", "63% Win Rate", "Find–Shape–Win"],
 		img: "/team/robert-polster.jpg",
+		linkedin: "https://www.linkedin.com/in/wingovernmentcontracts",
 	},
 ];
