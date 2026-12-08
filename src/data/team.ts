@@ -33,9 +33,9 @@ export const teamMembers: TeamMemberType[] = [
 	{
 		name: "Robert Polster, D.Sc., APMP CF",
 		role: "Independent Consulting Partner",
-		bio: "Founder of Polster Consulting LLC and Independent Consulting Partner with nearly 30 years of experience in business development, capture management, and proposal strategy. His track record includes more than $600 million in contract awards and a 63% proposal win rate. He specializes in using AI and publicly available government data to identify funded programs before RFPs are released, uncover agency problems, and position contractors using his proprietary Find–Shape–Win methodology. Holds a D.Sc. in Operations Research from George Washington University and a master's degree from UC Berkeley.",
+		bio: "Robert Polster is a government contracting growth strategist with nearly 30 years of experience in business development, capture management, and proposal strategy. His track record includes more than $600 million in contract awards and a 63% proposal win rate.\n\nHe specializes in using artificial intelligence and publicly available government information to identify funded government programs before RFPs are released, uncover significant government problems, and position contractors to shape requirements and win contracts before their competitors become aware of the opportunities.\n\nHis proprietary Find–Shape–Win methodology helps government contractors build stronger pipelines, reduce wasted bid and proposal expenditures, improve win rates, and accelerate revenue growth.\n\nRobert holds a Doctor of Science in Operations Research from George Washington University and a master's degree from the University of California, Berkeley.",
 		shortBio:
-			"Founder of Polster Consulting LLC (~30 yrs GovCon, $600M+ awards, 63% win rate). Uses AI & Find–Shape–Win methodology to shape pre-RFP opportunities. D.Sc. GWU • UC Berkeley.",
+			"Robert Polster is a government contracting growth strategist with nearly 30 years of experience in business development, capture management, and proposal strategy. His track record includes more than $600 million in contract awards and a 63% proposal win rate.",
 		highlights: ["$600M+ Contract Awards", "63% Win Rate", "Find–Shape–Win"],
 		img: "/team/robert-polster.jpg",
 	},
