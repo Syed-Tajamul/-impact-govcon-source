@@ -9,12 +9,13 @@ import Hero from "../components/Hero.astro";
 import Section from "../components/Section.astro";
 import SectionTitle from "../components/SectionTitle.astro";
 import ServiceCard from "../components/ServiceCard.astro";
-import TeamOverview from "../components/TeamOverview.astro";
+// import TeamOverview from "../components/TeamOverview.astro";
+import PartnershipsCarousel from "../components/PartnershipsCarousel.astro";
 import DepartmentsMarquee from "../components/DepartmentsMarquee.astro";
 import OpportunityStats from "../components/OpportunityStats.astro";
+import CredentialsCarousel from "../components/CredentialsCarousel.astro";
 import PlatformsMarquee from "../components/PlatformsMarquee.astro";
 import CaseStudiesPreview from "../components/CaseStudiesPreview.astro";
-import CredentialsSection from "../components/CredentialsSection.astro";
 import TestimonialSection from "../components/TestimonialSection.astro";
 import CommitmentSection from "../components/CommitmentSection.astro";
 import CtaBanner from "../components/CtaBanner.astro";
@@ -36,11 +37,14 @@ import { services } from "../data/services";
 		imageAlt="Federal government contracting partnership"
 	/>
 
-	<TeamOverview />
+	{/* <TeamOverview /> */}
+	<PartnershipsCarousel />
 
 	<DepartmentsMarquee />
 
 	<OpportunityStats />
+
+	<CredentialsCarousel />
 
 	<PlatformsMarquee />
 
@@ -80,8 +84,6 @@ import { services } from "../data/services";
 			</div>
 		</div>
 	</Section>
-
-	<CredentialsSection limit={2} darkMode={true} showViewAll={true} />
 
 	<CaseStudiesPreview />
 
