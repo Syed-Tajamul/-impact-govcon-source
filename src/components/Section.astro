@@ -5,7 +5,7 @@
  */
 
 interface Props {
-	backgroundColor?: "white" | "cardGrey" | "navy";
+	backgroundColor?: "white" | "cardGrey" | "navy" | "lightBlue";
 	hideOverflow?: boolean;
 	isFullWidth?: boolean;
 	paddingY?: string;
@@ -28,6 +28,8 @@ const getBackgroundColor = (color: string) => {
 			return "bg-cardGrey";
 		case "navy":
 			return "bg-navy";
+		case "lightBlue":
+			return "bg-[#EAF1F8]";
 		default:
 			return "bg-white";
 	}

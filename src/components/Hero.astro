@@ -12,6 +12,7 @@ interface Props {
 	description: string;
 	primaryButtonText: string;
 	primaryButtonHref?: string;
+	primaryDialogId?: string;
 	secondaryButtonText?: string;
 	secondaryButtonHref?: string;
 	compact?: boolean;
@@ -25,6 +26,7 @@ const {
 	description,
 	primaryButtonText,
 	primaryButtonHref = "/contact",
+	primaryDialogId,
 	secondaryButtonText,
 	secondaryButtonHref,
 	compact = false,
@@ -62,6 +64,10 @@ const {
 					<div class="flex flex-wrap items-center gap-6 pt-2 animate-on-scroll">
 						<a
 							href={primaryButtonHref}
+							aria-haspopup={primaryDialogId ? "dialog" : undefined}
+							aria-controls={primaryDialogId}
+							data-dialog-target={primaryDialogId}
+							data-astro-reload={primaryDialogId ? "" : undefined}
 							class="group inline-flex items-center gap-3.5 pl-6 pr-2 py-2 rounded-full bg-navyDark/80 hover:bg-navyDark backdrop-blur-md border border-white/25 hover:border-red/70 text-white font-main font-semibold text-14 md:text-15 transition-all duration-300 shadow-lg"
 						>
 							<span>{primaryButtonText}</span>

@@ -6,13 +6,14 @@
 
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
+import EligibilityDialog from "../components/EligibilityDialog.astro";
 import Section from "../components/Section.astro";
 import SectionTitle from "../components/SectionTitle.astro";
 import ServiceCard from "../components/ServiceCard.astro";
 // import TeamOverview from "../components/TeamOverview.astro";
 import PartnershipsCarousel from "../components/PartnershipsCarousel.astro";
 import DepartmentsMarquee from "../components/DepartmentsMarquee.astro";
-import OpportunityStats from "../components/OpportunityStats.astro";
+// import OpportunityStats from "../components/OpportunityStats.astro";
 import CredentialsCarousel from "../components/CredentialsCarousel.astro";
 import PlatformsMarquee from "../components/PlatformsMarquee.astro";
 import CaseStudiesPreview from "../components/CaseStudiesPreview.astro";
@@ -31,18 +32,20 @@ import { services } from "../data/services";
 		eyebrow="SUPPORT FOR GOVERNMENT CONTRACTORS"
 		title="<span class='block'>Stop Chasing Every Opportunity.</span><span class='block mt-1 sm:mt-1.5'>Start Pursuing The Right Ones.</span>"
 		description="Impact GovCon Solutions LLC helps federal, state, local, and education contractors identify qualified opportunities, present their capabilities clearly, build strategic partnerships, and develop stronger, more responsive proposals."
-		primaryButtonText="Discuss Your Sector"
-		primaryButtonHref="/contact"
+		primaryButtonText="Check Eligibility"
+		primaryButtonHref="/contact#contact-form"
+		primaryDialogId="eligibility-dialog"
 		image="/hero/hero.png"
 		imageAlt="Federal government contracting partnership"
 	/>
+	<EligibilityDialog id="eligibility-dialog" />
 
 	{/* <TeamOverview /> */}
 	<PartnershipsCarousel />
 
 	<DepartmentsMarquee />
 
-	<OpportunityStats />
+	{/* <OpportunityStats /> */}
 
 	<CredentialsCarousel />
 

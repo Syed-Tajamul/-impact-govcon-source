@@ -36,7 +36,7 @@ const { name, role, bio, leadershipVision, img, reverse = false, linkedin } = As
 	</div>
 	<div class:list={[
 		"flex min-w-0 flex-col gap-3 animate-on-scroll-right md:row-start-1",
-		reverse ? "md:col-start-1" : "md:col-start-2",
+		reverse ? "md:col-start-1 md:ml-auto md:w-full md:max-w-2xl" : "md:col-start-2",
 	]}>
 		<div class="w-10 h-1 bg-red rounded"></div>
 		<span class="text-14 font-semibold uppercase tracking-wider text-red font-main">
@@ -66,7 +66,7 @@ const { name, role, bio, leadershipVision, img, reverse = false, linkedin } = As
 	</div>
 	<div class:list={[
 		"flex max-w-2xl flex-col gap-4 text-justify font-body text-15 leading-relaxed text-bodyGrey animate-on-scroll-right md:row-start-2 md:text-16",
-		reverse ? "md:col-start-1" : "md:col-start-2",
+		reverse ? "md:col-start-1 md:ml-auto md:w-full" : "md:col-start-2",
 	]}>
 		{bio.split("\n\n").map((paragraph) => <p set:html={paragraph} />)}
 		{leadershipVision && (

@@ -10,7 +10,7 @@ const isValidEmail = (email: string) => {
 };
 
 document.addEventListener("alpine:init", () => {
-	Alpine.data("initializeScript", () => ({
+	Alpine.data("contactForm", () => ({
 		errors: {} as { [key: string]: boolean },
 		submitted: false,
 		isSubmitting: false,
@@ -24,6 +24,8 @@ document.addEventListener("alpine:init", () => {
 		message: "",
 
 		async submitContact() {
+			if (this.isSubmitting || this.submitted) return;
+
 			const requiredFields: Array<"name" | "email" | "phone" | "message"> = [
 				"name",
 				"email",
