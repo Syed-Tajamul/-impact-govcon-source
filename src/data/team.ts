@@ -12,8 +12,8 @@ export interface TeamMemberType {
 export const teamMembers: TeamMemberType[] = [
 	{
 		name: "Mudassar Malik",
-		role: "Founder",
-		bio: "Mudassar Malik is the Founder of Impact GovCon Solutions LLC, where he helps businesses pursue, compete, and grow in the U.S. government contracting market. His work focuses on federal opportunity research, capture strategy, proposal support, lead generation, teaming, and subcontracting support. With experience across finance, RFP support, and cloud computing, Mudassar brings a practical, business-focused approach to helping contractors move forward with confidence.",
+		role: "CEO",
+		bio: "Mudassar Malik is the CEO of Impact GovCon Solutions LLC, where he helps businesses pursue, compete, and grow in the U.S. government contracting market. His work focuses on federal opportunity research, capture strategy, proposal support, lead generation, teaming, and subcontracting support. With experience across finance, RFP support, and cloud computing, Mudassar brings a practical, business-focused approach to helping contractors move forward with confidence.",
 		shortBio:
 			"Leads federal opportunity research, capture strategy, proposal support, and strategic teaming—helping contractors compete and grow with confidence.",
 		highlights: ["Federal Capture & BD", "Proposal Strategy", "Teaming & Partnerships"],
@@ -22,7 +22,7 @@ export const teamMembers: TeamMemberType[] = [
 	},
 	{
 		name: "Mudasir Hafiz",
-		role: "Co-Founder",
+		role: "Managing Director",
 		bio: "Mudasir Hafiz leads the technical delivery and operational readiness teams, specializing in Cloud, ServiceNow, and Cybersecurity solutions. His focus on structured delivery ensures partners maintain high standards while benefiting from scalable, reliable capacity.",
 		shortBio:
 			"Leads operational readiness and technology-driven delivery across Cloud, ServiceNow, and Cybersecurity solutions for public-sector contractors.",
