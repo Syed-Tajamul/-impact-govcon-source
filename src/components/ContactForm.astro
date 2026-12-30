@@ -1,0 +1,80 @@
+---
+interface Props {
+	captureReview?: boolean;
+}
+
+const { captureReview = false } = Astro.props;
+const fields = [
+	{ id: "name", label: "Full Name", type: "text", autocomplete: "name", placeholder: "Jane Doe", required: true },
+	{ id: "email", label: "Email", type: "email", autocomplete: "email", placeholder: "jane@company.com", required: true },
+	{ id: "phone", label: "Phone", type: "tel", autocomplete: "tel", placeholder: "(555) 555-5555", required: true },
+	{ id: "company", label: "Company", type: "text", autocomplete: "organization", placeholder: "Company name", required: false },
+] as const;
+const fieldClass = "w-full rounded-md border border-borderGrey bg-white px-3.5 py-2.5 text-14 text-navy focus:border-red focus:outline-none focus:ring-1 focus:ring-red";
+---
+
+<div x-data="contactForm">
+	<form
+		method="post"
+		novalidate
+		x-show="!submitted"
+		@submit.prevent="submitContact()"
+		class:list={["flex flex-col gap-4", { "rounded-xl border border-borderGrey bg-cardGrey p-7 md:p-8": !captureReview }]}
+	>
+		<div class:list={["grid gap-4", { "sm:grid-cols-2": captureReview }]}>
+			{fields.map((field) => (
+				<div class="flex min-w-0 flex-col gap-1.5">
+					<label class="text-13 font-semibold text-navy" for={field.id}>
+						{field.label}
+						{captureReview && !field.required && <span class="font-normal text-bodyGrey">(optional)</span>}
+					</label>
+					<input
+						id={field.id}
+						name={field.id}
+						x-model={field.id}
+						type={field.type}
+						autocomplete={field.autocomplete}
+						placeholder={field.placeholder}
+						required={field.required}
+						class={fieldClass}
+					/>
+				</div>
+			))}
+		</div>
+		<div class="flex flex-col gap-1.5">
+			<label class="text-13 font-semibold text-navy" for="message">{captureReview ? "What would you like us to review?" : "Message"}</label>
+			<textarea
+				id="message"
+				name="message"
+				x-model="message"
+				rows={captureReview ? 3 : 4}
+				placeholder={captureReview ? "Share the opportunity, your deadline, or the support you need." : "Tell us about your requirements"}
+				required
+				class={fieldClass}
+			></textarea>
+		</div>
+		<template x-if="Object.keys(errors).length">
+			<p role="alert" class="text-13 text-red">Please enter your name, a valid email address, phone number, and a message.</p>
+		</template>
+		<template x-if="submitError">
+			<p role="alert" class="text-13 text-red" x-text="submitError"></p>
+		</template>
+		<button
+			type="submit"
+			:disabled="isSubmitting"
+			disabled
+			class="rounded-md bg-red px-4 py-3 text-14 font-bold text-white transition-colors hover:bg-redDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red disabled:cursor-not-allowed disabled:opacity-60"
+		>
+			<span x-show="!isSubmitting">{captureReview ? "Send Review Request" : "Send Message"}</span>
+			<span x-show="isSubmitting" x-cloak>Sending...</span>
+		</button>
+	</form>
+	<template x-if="submitted">
+		<div role="status" class="flex flex-col items-center gap-2 rounded-xl border border-borderGrey bg-cardGrey p-6 text-center">
+			<h3 class="font-title text-20 font-bold text-navy">Thank you</h3>
+			<p class="font-body text-14 text-bodyGrey">
+				{captureReview ? "We've received your review request and will follow up to schedule a time." : "We've received your message and will be in touch shortly to schedule your strategy meeting."}
+			</p>
+		</div>
+	</template>
+</div>

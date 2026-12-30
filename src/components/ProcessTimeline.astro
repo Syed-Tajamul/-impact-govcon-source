@@ -1,0 +1,232 @@
+---
+import Button from "./Button.astro";
+import Section from "./Section.astro";
+import SectionTitle from "./SectionTitle.astro";
+
+const steps = [
+	{
+		title: "Build your foundation",
+		description: "Registration and capabilities",
+		icon: "M3 9h18L12 3 3 9Zm2 12h14M3 21h18M6 9v9m4-9v9m4-9v9m4-9v9M5 18h14",
+	},
+	{
+		title: "Find your fit",
+		description: "Research and buyer targeting",
+		icon: "M15.5 15.5 21 21m-3.5-11a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z",
+	},
+	{
+		title: "Build partnerships",
+		description: "Teaming and subcontracting",
+		icon: "m2 12 3-5 4 2m13 3-3-5-4 1m-3 1-2-1-3 1-3 5 5 5a1.4 1.4 0 0 0 2 0l.5-.5m-2-2 3 3a1.4 1.4 0 0 0 2 0l.5-.5m-3-3 3.5 3.5a1.4 1.4 0 0 0 2-2l-3-3m3 3 1 1a1.4 1.4 0 0 0 2-2l-5-5-2 2a1.45 1.45 0 0 1-2-2l2.5-2.5a2 2 0 0 1 2.2-.4l1.8.8 3 5-1 1",
+	},
+	{
+		title: "Pursue with confidence",
+		description: "Capture and proposal support",
+		icon: "M11 21H5V3h10l4 4v3m-4-7v4h4M8 9h5m-5 4h3m-3 4h2m12 1a5 5 0 1 1-10 0 5 5 0 0 1 10 0Zm-7 0 1.5 1.5L19 17",
+	},
+];
+const connectorCurve = "M32 0 C32 20 58 30 58 50 S32 80 32 100";
+---
+
+<Section id="our-process" backgroundColor="lightBlue">
+	<div class="w-full max-w-5xl flex flex-col items-center gap-9 md:gap-12">
+		<div class="max-w-2xl flex flex-col items-center gap-3 text-center">
+			<SectionTitle
+				eyebrow="Our Process"
+				text="Ready for your "
+				focusText="next opportunity?"
+				align="center"
+			/>
+			<p class="font-body text-15 leading-relaxed text-bodyGrey md:text-16">
+				Practical support for government contractors.
+			</p>
+		</div>
+
+		<ol data-process-timeline class="process-timeline mx-auto grid w-full max-w-xl md:max-w-4xl">
+			{steps.map((step, index) => (
+				<li
+					data-process-step
+					aria-current={index === 0 ? "step" : undefined}
+					style={`--step-delay: ${index * 130}ms`}
+					class="process-step relative grid grid-cols-[3rem_minmax(0,1fr)] items-start gap-x-4 md:grid-cols-[minmax(0,1fr)_5rem_minmax(0,1fr)]"
+				>
+					{index === 0 && (
+						<span data-process-cursor aria-hidden="true" hidden class="pointer-events-none absolute left-0 top-0 z-[5] h-4 w-4 rounded-full border-2 border-white bg-red shadow-card" />
+					)}
+					{index < steps.length - 1 && (
+						<svg aria-hidden="true" class="process-connector pointer-events-none" viewBox="0 0 64 100" preserveAspectRatio="none" fill="none" stroke-linecap="round">
+							<path d={connectorCurve} vector-effect="non-scaling-stroke" stroke-width="2" class="stroke-navy/20" />
+							<path data-process-curve d={connectorCurve} pathLength="1" stroke-width="2" class="process-connector-accent stroke-red" vector-effect="non-scaling-stroke" />
+						</svg>
+					)}
+					<span aria-hidden="true" class="process-marker relative z-10 col-start-1 row-start-1 flex h-12 w-12 items-center justify-center rounded-full bg-navy font-main text-14 font-bold text-white ring-4 ring-white md:col-start-2 md:justify-self-center">
+						{String(index + 1).padStart(2, "0")}
+					</span>
+					<div class:list={[
+						"process-card relative z-10 col-start-2 row-start-1 flex w-full items-start gap-3 rounded-2xl border border-borderGrey bg-white p-4 shadow-card sm:items-center sm:p-5",
+						index % 2 === 0 ? "md:col-start-1" : "md:col-start-3",
+					]}>
+						<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy/5 text-navy">
+							<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="h-6 w-6">
+								<path stroke-linecap="round" stroke-linejoin="round" d={step.icon} />
+							</svg>
+						</div>
+						<div class="flex flex-col gap-1">
+							<h3 class="font-title text-18 font-bold leading-snug text-navy">{step.title}</h3>
+							<p class="font-body text-14 leading-relaxed text-bodyGrey">{step.description}</p>
+						</div>
+					</div>
+				</li>
+			))}
+		</ol>
+
+		<Button text="Let’s Talk" href="/contact" variant="outline" arrow={true} />
+	</div>
+</Section>
+
+<style>
+	.process-timeline {
+		--timeline-gap: 2.5rem;
+		gap: var(--timeline-gap);
+	}
+
+	.process-step {
+		--reveal-delay: 0ms;
+	}
+
+	.process-connector {
+		position: absolute;
+		left: 0;
+		top: 1.5rem;
+		width: 3rem;
+		height: calc(100% + var(--timeline-gap));
+		overflow: visible;
+	}
+
+	.process-step:nth-child(even) .process-connector {
+		transform: scaleX(-1);
+	}
+
+	.process-connector-accent {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+	}
+
+	.process-step[aria-current="step"] .process-marker {
+		background-color: #d62828;
+	}
+
+	.process-step[aria-current="step"] .process-card {
+		border-color: rgb(214 40 40 / 0.4);
+	}
+
+	@media (min-width: 768px) {
+		.process-timeline {
+			--timeline-gap: 3.5rem;
+		}
+
+		.process-step {
+			--reveal-delay: var(--step-delay);
+		}
+
+		.process-connector {
+			left: calc(50% - 2.25rem);
+			width: 4.5rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.process-step[data-revealed] .process-card {
+			animation: process-reveal 450ms ease-out var(--reveal-delay) both;
+		}
+
+		.process-marker, .process-card {
+			transition: background-color 220ms ease, border-color 220ms ease;
+		}
+
+		@keyframes process-reveal {
+			from { opacity: 0; transform: translateY(12px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+
+	}
+</style>
+
+<script>
+	const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+	let processObserver: IntersectionObserver | undefined;
+	let timeline: HTMLElement | null;
+	let cursor: HTMLElement | null;
+	let steps: HTMLElement[] = [];
+	let markers: HTMLElement[] = [];
+	let curves: SVGPathElement[] = [];
+	let frame = 0;
+
+	function updateProgress() {
+		frame = 0;
+		if (!timeline?.isConnected || !cursor || !steps.length) return;
+
+		const bounds = timeline.getBoundingClientRect();
+		if (bounds.top > window.innerHeight || bounds.bottom < 0) return;
+
+		const guide = window.innerHeight * 0.6;
+		const centers = markers.map((marker) => {
+			const { top, height } = marker.getBoundingClientRect();
+			return top + height / 2;
+		});
+		const reducedMotion = motionPreference.matches;
+		let current = 0;
+		let cursorPoint: DOMPoint | undefined;
+
+		curves.forEach((curve, index) => {
+			const progress = Math.max(0, Math.min(1, (guide - centers[index]) / (centers[index + 1] - centers[index])));
+			curve.style.strokeDashoffset = String(1 - (reducedMotion ? Math.floor(progress) : progress));
+			if (progress >= 0.5) current = index + 1;
+
+			if (!reducedMotion && progress > 0 && progress < 1) {
+				const matrix = curve.getScreenCTM();
+				if (matrix) {
+					cursorPoint = curve.getPointAtLength(progress * curve.getTotalLength()).matrixTransform(matrix);
+				}
+			}
+		});
+
+		steps.forEach((step, index) => {
+			if (index === current) step.setAttribute("aria-current", "step");
+			else step.removeAttribute("aria-current");
+		});
+		cursor.hidden = !cursorPoint;
+		if (cursorPoint) {
+			cursor.style.transform = `translate(${cursorPoint.x - bounds.left}px, ${cursorPoint.y - bounds.top}px) translate(-50%, -50%)`;
+		}
+	}
+
+	function scheduleProgress() {
+		if (timeline && !frame) frame = requestAnimationFrame(updateProgress);
+	}
+
+	window.addEventListener("scroll", scheduleProgress, { passive: true });
+	window.addEventListener("resize", scheduleProgress);
+	motionPreference.addEventListener("change", scheduleProgress);
+
+	document.addEventListener("astro:page-load", () => {
+		processObserver?.disconnect();
+		timeline = document.querySelector("[data-process-timeline]");
+		cursor = timeline?.querySelector("[data-process-cursor]") ?? null;
+		steps = Array.from(timeline?.querySelectorAll("[data-process-step]") ?? []);
+		markers = Array.from(timeline?.querySelectorAll(".process-marker") ?? []);
+		curves = Array.from(timeline?.querySelectorAll("[data-process-curve]") ?? []);
+		scheduleProgress();
+		if (!steps.length || motionPreference.matches) return;
+
+		processObserver = new IntersectionObserver((entries, observer) => {
+			for (const entry of entries) {
+				if (!entry.isIntersecting) continue;
+				entry.target.setAttribute("data-revealed", "");
+				observer.unobserve(entry.target);
+			}
+		}, { threshold: 0.15 });
+
+		steps.filter((step) => !step.hasAttribute("data-revealed")).forEach((step) => processObserver?.observe(step));
+	});
+</script>
